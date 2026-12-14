@@ -5,6 +5,8 @@ import { SKILL_MAP } from "../model/skills";
 import { useStore } from "../state/ProgressContext";
 import { earnedBadges } from "../engine/badges";
 import { MentorMark } from "../visual/MentorArt";
+import albertWebp from "../assets/albert-hero.webp";
+import albertJpg from "../assets/albert-hero.jpg";
 
 export function Home() {
   const { progress, stories, update } = useStore();
@@ -33,14 +35,15 @@ export function Home() {
   return (
     <div className="home-split">
       <div>
-        <section className="hero">
-          <h1>Привет, {progress.profile.name}!</h1>
-          <p>Какое приключение выберем сегодня?</p>
-          <svg className="skyline" viewBox="0 0 210 140" aria-hidden="true">
-            <path d="M0 110 h210 v30 H0z" fill="#0b4f48" />
-            <path d="M16 110 V70 h28 v40 M52 110 V48 h34 v62 M96 110 V78 h22 v32 M126 110 V40 h40 v70 M172 110 V64 h24 v46" fill="#f4e2bc" />
-            <circle cx="176" cy="28" r="10" fill="#f2c14e" />
-          </svg>
+        <section className="hero-albert">
+          <picture className="hero-photo">
+            <source srcSet={albertWebp} type="image/webp" />
+            <img src={albertJpg} alt="Альберт" width={800} height={1422} />
+          </picture>
+          <div className="hero-copy">
+            <h1>Привет, {progress.profile.name}!</h1>
+            <p>Какое приключение выберем сегодня?</p>
+          </div>
         </section>
         {install && (
           <div className="card">

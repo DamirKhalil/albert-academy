@@ -42,7 +42,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2,webmanifest,ico}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2,webmanifest,ico}"],
         // Relative to the service worker at /albert-academy/sw.js.
         // An absolute "/index.html" would fall outside that scope.
         navigateFallback: "index.html",
