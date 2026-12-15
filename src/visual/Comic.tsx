@@ -12,9 +12,9 @@ export function Comic({ scenario, index }: { scenario: Scenario; index: number }
           <SceneBackdrop scene={scenario.scene} />
         </svg>
         <div className="cast">
-          <Character actor={frame.actor} emotion={frame.emotion} height={210} />
+          <Character actor={frame.actor} emotion={frame.emotion} height={210} scene={scenario.scene} />
           {frame.partner && frame.partnerEmotion && (
-            <Character actor={frame.partner} emotion={frame.partnerEmotion} height={190} />
+            <Character actor={frame.partner} emotion={frame.partnerEmotion} height={190} scene={scenario.scene} />
           )}
         </div>
       </div>

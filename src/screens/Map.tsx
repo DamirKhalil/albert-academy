@@ -3,6 +3,9 @@ import { ageAllowed } from "../engine/recommend";
 import { LOCATIONS, LOCATION_MAP, MODULE_MAP } from "../model/world";
 import { useStore } from "../state/ProgressContext";
 import { MentorMark } from "../visual/MentorArt";
+import teacherArt from "../assets/academy/teacher.webp";
+import friendshipArt from "../assets/academy/friendship.webp";
+import boundariesArt from "../assets/academy/boundaries.webp";
 
 export function MapPage() {
   const { loc } = useParams();
@@ -40,8 +43,8 @@ export function MapPage() {
       <Link to="/map">Все места</Link>
       <h1>{place.title}</h1>
       <p className="lede">{place.blurb}</p>
-      <div className="mentor-line">
-        <MentorMark id={place.mentor} />
+      <div className="mentor-line location-intro">
+        {place.modules.includes("school") ? <img src={teacherArt} alt="" /> : place.modules.includes("friendship") ? <img src={friendshipArt} alt="" /> : place.modules.includes("boundaries") ? <img src={boundariesArt} alt="" /> : <MentorMark id={place.mentor} />}
         <p>{MODULE_MAP[place.modules[0]].blurb}</p>
       </div>
       {[...list, ...custom].map((s) => {

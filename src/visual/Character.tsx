@@ -1,4 +1,4 @@
-import type { ActorId, Emotion } from "../model/types";
+import type { ActorId, Emotion, SceneId } from "../model/types";
 import { ACTOR_NAME, EMOTION_NAME, LOOK } from "./cast";
 
 function Eyes({ emotion }: { emotion: Emotion }) {
@@ -142,16 +142,39 @@ function Hair({ kind, color }: { kind: string; color: string }) {
   return <path d="M50 64 q8 -34 30 -32 q24 0 30 32 v4 H50z" fill={color} />;
 }
 
+// One outfit per location: all frames of a story retain the same clothes.
+const ALBERT_WARDROBE: Record<SceneId, { top: string; pants: string; accent: string; kind: "vinyl" | "puffer" | "knit" | "vest" | "sport" }> = {
+  home: {top:"#24263B", pants:"#48416D", accent:"#BDE834", kind:"knit"},
+  bedroom: {top:"#6A4ADE", pants:"#24263B", accent:"#FFB649", kind:"knit"},
+  class: {top:"#263CD8", pants:"#24263B", accent:"#C7DBEF", kind:"vest"},
+  hall: {top:"#ED6723", pants:"#353A51", accent:"#F3EA58", kind:"vinyl"},
+  park: {top:"#BCE62F", pants:"#34364C", accent:"#FF771D", kind:"vinyl"},
+  street: {top:"#FF671D", pants:"#323248", accent:"#CCF139", kind:"vinyl"},
+  shop: {top:"#7750E6", pants:"#313749", accent:"#F5AD2D", kind:"puffer"},
+  bus: {top:"#15A8AA", pants:"#2F3954", accent:"#FAD342", kind:"puffer"},
+  sport: {top:"#2347CB", pants:"#26293A", accent:"#D8F451", kind:"sport"},
+  online: {top:"#27283A", pants:"#444061", accent:"#BCE82D", kind:"knit"},
+  museum: {top:"#A7B9D5", pants:"#2D3FCC", accent:"#F3D0F5", kind:"vest"},
+  cafe: {top:"#E3459E", pants:"#44376F", accent:"#F9B242", kind:"puffer"},
+  yard: {top:"#F8B42B", pants:"#3647A4", accent:"#EF6646", kind:"sport"},
+};
+
 export function Character({
   actor,
   emotion,
   height = 220,
+  scene,
 }: {
   actor: ActorId;
   emotion: Emotion;
   height?: number;
+  scene?: SceneId;
 }) {
   const look = LOOK[actor];
+  const outfit = actor === "albert" && scene ? ALBERT_WARDROBE[scene] : undefined;
+  const top = outfit?.top ?? look.top;
+  const pants = outfit?.pants ?? look.pants;
+  const shoe = outfit?.accent ?? look.shoe;
   const arm =
     emotion === "angry"
       ? { l: "M52 128 Q28 150 46 168", r: "M108 128 Q132 150 114 168" }
@@ -170,15 +193,30 @@ export function Character({
       aria-label={`${ACTOR_NAME[actor]}, ${EMOTION_NAME[emotion]}`}
     >
       <ellipse cx="80" cy="214" rx="36" ry="8" fill="rgba(28,36,48,0.13)" />
-      <rect x="58" y="156" width="16" height="48" rx="8" fill={look.pants} />
-      <rect x="86" y="156" width="16" height="48" rx="8" fill={look.pants} />
-      <ellipse cx="66" cy="206" rx="13" ry="7" fill={look.shoe} />
-      <ellipse cx="94" cy="206" rx="13" ry="7" fill={look.shoe} />
-      <path d="M46 118 Q44 160 58 166 H102 Q116 160 114 118 Q102 104 80 104 Q58 104 46 118" fill={look.top} />
+      <rect x="58" y="156" width="16" height="48" rx="8" fill={pants} />
+      <rect x="86" y="156" width="16" height="48" rx="8" fill={pants} />
+      <ellipse cx="66" cy="206" rx="13" ry="7" fill={shoe} />
+      <ellipse cx="94" cy="206" rx="13" ry="7" fill={shoe} />
+      <path d="M46 118 Q44 160 58 166 H102 Q116 160 114 118 Q102 104 80 104 Q58 104 46 118" fill={top} />
+      {outfit && <g aria-hidden="true">
+        <path d="M50 119 Q62 106 75 110 L80 124 L85 110 Q99 106 110 119 L103 160 H57Z" fill={outfit.top} stroke={outfit.accent} strokeWidth="1.5" />
+        <path d="M76 110 H84 V164 H76Z" fill="#202033" />
+        {outfit.kind === "vinyl" && <g fill="white" opacity=".55"><path d="M53 119 L66 111 L61 148 L53 153Z"/><path d="M103 115 L108 124 L101 153 L96 148Z"/></g>}
+        {outfit.kind === "puffer" && <g stroke={outfit.accent} strokeWidth="2" opacity=".85"><path d="M49 129 H75 M85 129 H111 M49 142 H75 M85 142 H111 M54 154 H75 M85 154 H106" /></g>}
+        {outfit.kind === "knit" && <g stroke={outfit.accent} fill="none" strokeWidth="2"><path d="M52 120 l6 5 6 -5 6 5 M90 120 l6 5 6 -5 6 5 M52 146 l6 5 6 -5 6 5 M90 146 l6 5 6 -5 6 5"/></g>}
+        {outfit.kind === "vest" && <g fill={outfit.accent}><path d="M50 116 L61 109 L72 151 L55 161Z"/><path d="M110 116 L99 109 L88 151 L105 161Z"/></g>}
+        {outfit.kind === "sport" && <g stroke={outfit.accent} strokeWidth="3"><path d="M49 118 L59 159 M111 118 L101 159"/></g>}
+        <rect x="58" y="170" width="13" height="13" rx="2" fill={outfit.accent} opacity=".85"/>
+        <path d="M59 174 H70 M87 174 H98" stroke="#292637" strokeWidth="1.2"/>
+        <path d="M60 207 H73 M87 207 H100" stroke="#fff" strokeWidth="1.8"/>
+        <path d="M63 131 L68 127 L73 131 V140 H63Z" fill="#242233"/>
+        <circle cx="66" cy="135" r="1" fill="white"/><circle cx="70" cy="135" r="1" fill="white"/>
+      </g>}
       <path d={arm.l} stroke={look.skin} strokeWidth="11" fill="none" strokeLinecap="round" />
       <path d={arm.r} stroke={look.skin} strokeWidth="11" fill="none" strokeLinecap="round" />
       <circle cx="80" cy="78" r="34" fill={look.skin} />
-      <Hair kind={look.hairKind} color={look.hair} />
+      {actor === "albert" ? <g fill="#382A25"><path d="M47 66 Q43 40 65 34 Q84 23 105 40 Q115 49 113 68 L104 61 L96 51 L91 62 L83 53 L73 63 L69 53 L57 66Z" /><path d="M56 48 Q74 34 94 42" fill="none" stroke="#604638" strokeWidth="2.4" strokeLinecap="round"/></g> : <Hair kind={look.hairKind} color={look.hair} />}
+      {actor === "albert" && <circle cx="109" cy="91" r="1.6" fill="#704B3F"/>}
       {(emotion === "shy" || emotion === "ashamed" || emotion === "happy") && (
         <g fill="#E48B8B" opacity="0.55">
           <ellipse cx="58" cy="88" rx="6" ry="3.4" />

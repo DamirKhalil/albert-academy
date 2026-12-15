@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useStore } from "../state/ProgressContext";
-import { Character } from "../visual/Character";
+import albertArt from "../assets/academy/albert-orange.webp";
 
 export function Welcome() {
   const { progress, update } = useStore();
@@ -14,7 +14,7 @@ export function Welcome() {
         <p>Истории, выборы и фразы, которые можно сказать вслух.</p>
       </div>
       <div className="card" style={{ display: "grid", justifyItems: "center" }}>
-        <Character actor="albert" emotion="kind" height={180} />
+        <img className="welcome-art" src={albertArt} alt="Альберт" />
         <label className="field" style={{ width: "100%" }}>
           <span>Как к тебе обращаться?</span>
           <input value={name} maxLength={40} onChange={(e) => setName(e.target.value)} />

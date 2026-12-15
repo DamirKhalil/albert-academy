@@ -366,3 +366,56 @@ h2 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; }
 
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+
+/* Albert Academy — colorful visual refresh. Learning and storage unchanged. */
+:root {
+  --ink: #17172F; --muted: #50506B; --paper: #FFFDF6; --paper-2: #F3EEDC;
+  --line: #DCD8E5; --teal: #5240B8; --teal-deep: #3D2B9E;
+  --shadow: 0 6px 22px rgba(27,22,61,.075); --radius: 22px;
+  background: #F4F0E3;
+}
+body { background: #F4F0E3; }
+.topbar, .nav { background: rgba(255,253,246,.97); }
+.brand, h1, h2, .serif { font-family: Nunito, "Segoe UI", sans-serif; font-weight: 800; }
+.hero { background: #4F35C7; }
+.hero-albert {
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  min-height: 252px; gap: 6px; padding: 8px 12px 8px 6px;
+  background: #5940CF; border: 0; border-radius: 28px;
+  overflow: hidden;
+}
+.hero-photo { position: relative; min-width: 0; background: #7056E6; box-shadow: none; isolation: isolate; }
+.hero-photo::before { content: ""; position: absolute; width: 90%; aspect-ratio: 1; background: #C7EB38; border-radius: 50%; left: 3%; top: 8%; z-index: -1; }
+.hero-photo .hero-person { width: 100%; height: 245px; object-fit: contain; object-position: center bottom; }
+.hero-photo .hero-cat { position: absolute; right: 0; bottom: 0; width: 36%; height: 36%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 3px 4px #30256B55); }
+.hero-copy { padding: 10px 0; }
+.hero-albert h1 { color: #FFFDF6; font-size: clamp(24px, 6.2vw, 36px); overflow-wrap: anywhere; }
+.hero-albert p { color: #FFFDF6; }
+.home-split .card { border: 1px solid #E8E3DD; }
+.academy-tiles { align-items: stretch; gap: 10px; }
+.academy-tiles .academy-tile { margin: 0; display: flex; flex-direction: column; min-width: 0; overflow: hidden; padding: 10px; border: 0; }
+.academy-tile:nth-child(1) { background: #C9E94E; }
+.academy-tile:nth-child(2) { background: #FFC65D; }
+.academy-tile:nth-child(3) { background: #B5E4F2; }
+.academy-tile:nth-child(4) { background: #E5CEF7; }
+.tile-art { display: block; width: 100%; height: 126px; object-fit: contain; object-position: center bottom; margin-bottom: 8px; }
+.academy-tile h3 { font-size: clamp(16px,4.4vw,20px); line-height: 1.18; overflow-wrap: anywhere; }
+.academy-tile p { color: #34344C; font-size: 15px; }
+.welcome-art { width: min(230px,75%); height: 230px; object-fit: contain; }
+.location-intro { padding: 12px; border-radius: 22px; background: #E4DBFF; }
+.location-intro img { display: block; flex-shrink: 0; width: 100px; height: 120px; object-fit: contain; }
+.places .place:nth-child(4n+1) { background: #E4DBFF; }
+.places .place:nth-child(4n+2) { background: #DAF096; }
+.places .place:nth-child(4n+3) { background: #C3E8F4; }
+.places .place:nth-child(4n+4) { background: #FFE1A8; }
+.nav a.on { color: #FFFDF6; background: #5140B6; }
+.comic { border: 1px solid #E2D9EC; }
+.cast > svg { max-width: 48%; flex-shrink: 1; filter: drop-shadow(0 3px 3px rgba(25,20,45,.11)); }
+.cast > svg:only-child { max-width: 82%; }
+@media (max-width: 360px) {
+  .hero-albert { min-height: 220px; }
+  .hero-photo .hero-person { height: 220px; }
+  .tile-art { height: 100px; }
+}
+@media (min-width: 800px) { .hero-photo .hero-person { height: 285px; } }

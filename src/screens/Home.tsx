@@ -5,8 +5,11 @@ import { SKILL_MAP } from "../model/skills";
 import { useStore } from "../state/ProgressContext";
 import { earnedBadges } from "../engine/badges";
 import { MentorMark } from "../visual/MentorArt";
-import albertWebp from "../assets/albert-hero.webp";
-import albertJpg from "../assets/albert-hero.jpg";
+import albertWebp from "../assets/academy/albert-orange.webp";
+import catArt from "../assets/academy/cat.webp";
+import girlArt from "../assets/academy/girl.webp";
+import friendshipArt from "../assets/academy/friendship.webp";
+import knitArt from "../assets/academy/albert-knit.webp";
 
 export function Home() {
   const { progress, stories, update } = useStore();
@@ -36,10 +39,10 @@ export function Home() {
     <div className="home-split">
       <div>
         <section className="hero-albert">
-          <picture className="hero-photo">
-            <source srcSet={albertWebp} type="image/webp" />
-            <img src={albertJpg} alt="Альберт" width={800} height={1422} />
-          </picture>
+          <div className="hero-photo">
+            <img className="hero-person" src={albertWebp} alt="Альберт" />
+            <img className="hero-cat" src={catArt} alt="" />
+          </div>
           <div className="hero-copy">
             <h1>Привет, {progress.profile.name}!</h1>
             <p>Какое приключение выберем сегодня?</p>
@@ -125,20 +128,24 @@ export function Home() {
             </Link>
           </article>
         )}
-        <div className="grid-2">
-          <Link className="card" to="/search">
+        <div className="grid-2 academy-tiles">
+          <Link className="card academy-tile" to="/search">
+            <img className="tile-art" src={catArt} alt="" loading="lazy" />
             <h3>Что делать, если…</h3>
             <p>Короткий ответ и фраза.</p>
           </Link>
-          <Link className="card" to="/happened">
+          <Link className="card academy-tile" to="/happened">
+            <img className="tile-art" src={knitArt} alt="" loading="lazy" />
             <h3>Со мной такое было</h3>
             <p>Разберём твой день.</p>
           </Link>
-          <Link className="card" to="/skills">
+          <Link className="card academy-tile" to="/skills">
+            <img className="tile-art" src={friendshipArt} alt="" loading="lazy" />
             <h3>Суперспособности</h3>
             <p>{Object.keys(SKILL_MAP).length} навыков на карте.</p>
           </Link>
-          <Link className="card" to="/trainers">
+          <Link className="card academy-tile" to="/trainers">
+            <img className="tile-art" src={girlArt} alt="" loading="lazy" />
             <h3>Тренажёры</h3>
             <p>Лица, шутки, диалоги.</p>
           </Link>
